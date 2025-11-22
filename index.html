@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Princess Polaroid</title><style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        overflow: hidden;
+        background: url('image1.jpg') no-repeat center center/cover;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Sparkly stars */
+    .stars {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        background-image: radial-gradient(white 1px, transparent 1px);
+        background-size: 3px 3px;
+        opacity: 0.3;
+    }
+
+    /* GIF decorations */
+    .decor-gif {
+        position: absolute;
+        width: 80px;
+        height: 80px;
+        pointer-events: none;
+    }
+    .gif1 { top: 20px; left: 30px; }
+    .gif2 { bottom: 40px; right: 50px; }
+
+    /* Polaroid container */
+    .polaroid-wrapper {
+        width: 260px;
+        height: 330px;
+        perspective: 1000px;
+        user-select: none;
+    }
+
+    .polaroid {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.8s ease;
+    }
+
+    .flip { transform: rotateY(180deg); }
+
+    .face {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        backface-visibility: hidden;
+        border-radius: 12px;
+        overflow: hidden;
+        background: white;
+        box-shadow: 0 8px 15px rgba(0,0,0,0.4);
+    }
+
+    .front img { width: 100%; height: auto; }
+
+    .back {
+        transform: rotateY(180deg);
+        background: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 15px;
+        text-align: center;
+        font-size: 17px;
+    }
+
+    /* Buttons */
+    .controls {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+        justify-content: center;
+    }
+
+    .btn {
+        padding: 10px 18px;
+        font-size: 16px;
+        border: none;
+        border-radius: 10px;
+        background: rgba(255,255,255,0.8);
+        backdrop-filter: blur(5px);
+        cursor: pointer;
+    }
+</style>
+
+</head>
+<body><div class="stars"></div>
+<!-- GIF Decorations -->
+<img src="decor1.gif" class="decor-gif gif1" alt="decor gif 1">
+<img src="decor2.gif" class="decor-gif gif2" alt="decor gif 2">
+
+<div>
+    <div class="polaroid-wrapper">
+        <div id="card" class="polaroid">
+            <div class="face front">
+                <img src="princess-image.jpg" alt="Princess Photo">
+            </div>
+
+            <div class="face back">
+                <p>KA CUTEEE JUD SA PRINCESS GUYSS😭💗 AMPINGGG ALWAYS PRINCESS HA 🥹 iceyy is always here for you.💗</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn" onclick="flipBack()">Flip Back</button>
+        <button class="btn" id="playBtn">Play ♫</button>
+        <button class="btn" id="pauseBtn">Pause ❚❚</button>
+    </div>
+</div>
+
+<!-- Music -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="passenger.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const card = document.getElementById('card');
+    const bgMusic = document.getElementById('bgMusic');
+    
+    function flipBack(){
+        card.classList.remove('flip');
+    }
+
+    // Play / Pause music
+    document.getElementById('playBtn').addEventListener('click', ()=>{ bgMusic.play(); });
+    document.getElementById('pauseBtn').addEventListener('click', ()=>{ bgMusic.pause(); });
+
+    // Click polaroid to flip front/back
+    card.addEventListener('click', function(e){
+        if(e.target.closest('.btn')) return; // ignore button clicks
+        card.classList.toggle('flip');
+    });
+</script>
+
+</body>
+</html>
